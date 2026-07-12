@@ -1,131 +1,86 @@
-# Tab Out 2.0
+# Tab Out 2.0 ☁️
 
-A Chrome extension that replaces the new tab page with a clean dashboard of your open tabs, grouped by domain.
+> A calmer new tab for people who keep too many tabs open.
 
-This is a fork of [Tab Out](https://github.com/zarazhangrui/tab-out) by [Zara Zhang](https://x.com/zarazhangrui), rewritten with a full settings system, theme support, smart live updates, a to-do list, and several bug fixes over the original.
+![Tab Out 2.0 dashboard](./docs/tab-out-cover.png)
 
----
+I am terrible at closing tabs. Tab Out 2.0 turns that habit into a quieter new-tab page: open tabs are grouped by domain, today's tasks stay beside them, and anything worth revisiting can be saved for later.
 
-[English](#features) · [中文介绍](#中文介绍)
+Built on [Zara Zhang's original Tab Out](https://github.com/zarazhangrui/tab-out), this version adds the small things I wanted in daily use—search, a to-do list, customizable shortcuts, light/dark themes, and live updates without page flashes.
 
----
+[中文介绍](#中文介绍) · [Install](#install) · [What's different](#whats-different-from-the-original)
 
-## What's new vs. the original
+## The small things that make it useful
 
-| Area | Original (1.0) | This fork (2.0) |
-|---|---|---|
-| **Layout** | Single column | Left: To-do + Saved for later · Right: Open tabs |
-| **To-do list** | None | Persistent checklist — add, check off, archive done items |
-| **Theme** | Light only | Dark / Light toggle, persists across sessions |
-| **Quick links bar** | Fixed sites hard-coded | Fully customizable from Settings; drag-to-reorder |
-| **Tab display** | First 8 tabs per domain, "+N more" | All tabs shown |
-| **Auto-refresh** | Manual page refresh | Refreshes automatically on tab open/close; only changed cards update (no flash) |
-| **Search** | None | Real-time header search; `/` to focus, `Esc` to clear |
-| **Saved for later** | Check off → archive, no recovery | Check off with 5-second undo; restore individual items from archive |
-| **Archive** | Manual clear only | Auto-prunes items older than 30 days; one-click clear in Settings |
-| **Personalization** | None | Name shown in greeting; personal note line below the date |
-| **Settings panel** | None | Slides up from footer — manage all of the above |
-| **Sound & confetti** | On every tab close | Removed for a calmer experience |
+### See the mess clearly
 
----
+All open tabs are grouped by domain and sorted by tab count. Duplicate tabs are marked, localhost ports stay visible, and an entire group can be closed in one click.
 
-## Features
+### Keep today beside the browser
 
-### To-do list (left column)
-- Type a task → press `Enter` to add (newest at top)
-- Checkbox → 1.5-second strikethrough → moves to **Done** archive
-- Hover over a task to reveal `✕` (instant delete)
-- Done archive is collapsed by default; click to expand; `✕` each item to permanently remove
+The left column holds a lightweight to-do list and a separate “saved for later” area for links you want to revisit. Completed items can be restored, and old archived links clean themselves up after 30 days.
 
-### Open tabs (right column)
-- Grouped by domain; sorted by number of open tabs
-- Duplicate tabs detected and badged
-- Localhost tabs show port number so you can tell projects apart
-- Close an entire domain in one click, or close individual tabs from the chip
-- Keyboard: `/` focuses search, `Esc` clears it
+![To-do list](./docs/todo.png)
 
-### Quick links bar
-- Pinned sites visible at the top (Gmail, X, GitHub, LinkedIn, YouTube by default)
-- Add any site via Settings, or paste a URL to auto-detect the hostname
-- Drag chips left/right to reorder; order persists
+### Find anything without breaking your flow
 
-### Saved for later
-- Bookmark a tab before closing it → added to a checklist
-- Check off with a 5-second undo window
-- Checked items go to archive; restore any item individually
-- Archive auto-clears entries older than 30 days
+Search all open tabs from the header. Press `/` to focus and `Esc` to clear.
 
-### Settings panel (⚙️ bottom-right)
-- Dark / light theme
-- Manage quick-links sites (add, remove, drag-to-reorder)
-- Personal greeting: name and a short note
-- Clear archive button
+![Tab search](./docs/search.png)
 
----
+### Make the new tab feel like yours
 
-## Things worth knowing
+Personalize the greeting and focus note, then add and reorder the shortcuts you actually use. Everything persists across sessions.
 
-**Auto-refresh** — The dashboard updates automatically when any tab opens, closes, or finishes loading. Only the cards that actually changed are touched; the rest stay in place. If you have an active search, it's re-applied after each update.
+| Personal greeting | Personal settings |
+|---|---|
+| ![Personal greeting](./docs/greeting.png) | ![Personal settings](./docs/personal-settings.png) |
 
-**Multiple windows** — Notifications are sent to every open Tab Out page across all windows, not just the focused one.
-
-**Saved-for-later vs. to-do** — "Saved for later" is for browser tabs you want to revisit later (it stores the URL). "To-do" is a plain text checklist unrelated to tabs — for tasks, reminders, whatever.
-
-**Data storage** — Everything stays in `chrome.storage.local`. Nothing leaves your browser. Two storage keys: `deferred` (saved tabs) and `todos` (to-do items).
-
-**Quick-links favicons** — Loaded from Google's favicon service (`www.google.com/s2/favicons`). This is the only external request the extension makes.
-
----
+![Custom homepages](./docs/homepages.png)
 
 ## Install
 
-1. Clone or download this repo
-2. Go to `chrome://extensions` and enable **Developer mode**
-3. Click **Load unpacked** → select the `extension/` folder
-4. Open a new tab
+1. Clone or download this repository.
+2. Open `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the `extension/` folder.
+5. Open a new tab.
 
 No build step. No npm. Pure Chrome Manifest V3.
 
----
+## What's different from the original?
 
-## Credits
+| Area | Original Tab Out | Tab Out 2.0 |
+|---|---|---|
+| Layout | Open tabs | To-do + saved links + open tabs |
+| Themes | Light | Light and dark |
+| Quick links | Fixed | Customizable and reorderable |
+| Tab updates | Manual refresh | Live updates without page flash |
+| Search | — | Real-time search with `/` and `Esc` |
+| Personalization | — | Name, note and persistent settings |
+| Closing feedback | Sound and confetti | Quieter, calmer interaction |
 
-Original extension: [zarazhangrui/tab-out](https://github.com/zarazhangrui/tab-out)
+## Privacy
 
----
+Your tabs, tasks and saved links stay in `chrome.storage.local`; nothing is sent to a server. Shortcut icons are the only external request and are loaded through Google's favicon service.
 
 ## 中文介绍
 
-Tab Out 2.0 是一个 Chrome 扩展，把新标签页替换成一个干净的标签页管理面板。所有打开的标签按域名分组显示，让你在每次开新标签的时候都清楚自己手上有什么。
+> 给舍不得关标签页的人，一个温柔一点的新标签页。
 
-这是在 [Zara Zhang](https://x.com/zarazhangrui) 原版 Tab Out 基础上的二次开发，重写了核心逻辑，新增了待办清单、设置面板、深色主题等功能。
+我总是舍不得关浏览器标签，最后每个窗口都挤得满满当当。Tab Out 2.0 把这些标签按网站整理好，也把今天的待办和想稍后再看的内容放在旁边。它没有彻底治好我的“标签囤积症”，只是让我每次打开浏览器时，都能更安静地看清自己正在做什么。
 
-### 核心功能
-
-**待办清单（左列）**
-打开新标签就能看到你当前最重要的事情。在输入框里打字按回车添加任务，最新的显示在最顶部。打勾后文字会划线停留 1.5 秒，然后自动归档到"已完成"区域（折叠显示，可以点开查看并删除）。鼠标悬停在任何任务上，右边会出现 ✕，点击直接删除。
-
-**标签页面板（右列）**
-所有打开的标签按域名分组，自动检测重复标签并标注。点击某个标签可以直接跳过去，也可以点 ✕ 关闭单个标签，或者一键关闭整个域名下的所有标签。顶部有实时搜索栏，按 `/` 聚焦，按 `Esc` 清除。
-
-**快捷链接栏**
-页面顶部固定显示你常用的网站，默认包含 Gmail、X、GitHub、LinkedIn、YouTube。可以在设置里添加任意网站（粘贴网址即可自动识别）、删除，或者直接拖拽调整顺序。
-
-**稍后再看**
-打开某个标签时觉得现在没时间看，可以把它"存起来"——它会被加入右侧清单，标签本身会关闭。处理完后打勾，有 5 秒撤销窗口。已完成的条目进入归档，可以随时单独恢复，也可以一键全部清除。30 天以上的归档记录会自动清理。
-
-**主题与个性化**
-右下角切换深色 / 浅色主题，跨会话保存。在设置里填上你的名字，问候语就会变成"Good morning, Lauren"。还可以加一行个人备注，显示在日期下方。
+这是在 [Zara Zhang 的原版 Tab Out](https://github.com/zarazhangrui/tab-out) 基础上的二次开发。我保留了最喜欢的标签整理体验，并加入待办清单、稍后再看、实时搜索、自定义快捷入口、深浅主题、个性问候和无闪烁自动更新。
 
 ### 安装方法
 
-1. 下载或克隆本仓库
-2. 打开 `chrome://extensions`，开启右上角的**开发者模式**
-3. 点击**加载已解压的扩展程序**，选择 `extension/` 文件夹
-4. 打开新标签页即可使用
+1. 下载或克隆本仓库。
+2. 打开 `chrome://extensions`，开启右上角的**开发者模式**。
+3. 点击**加载已解压的扩展程序**，选择 `extension/` 文件夹。
+4. 打开一个新标签页。
 
-无需构建，无需 npm，纯 Chrome Manifest V3 扩展。
+无需构建，无需 npm，所有个人数据保存在浏览器本地。
 
-### 数据说明
+## Credits
 
-所有数据存储在 `chrome.storage.local`，完全本地，不会上传到任何服务器。唯一的外部请求是通过 Google 的 favicon 服务加载快捷链接的网站图标。
+Original extension by [Zara Zhang](https://github.com/zarazhangrui/tab-out). Tab Out 2.0 is a personal fork shaped around my own daily browsing habits.
